@@ -1,4 +1,5 @@
-﻿using BusinessTrip.Domain.Entities;
+﻿using BusinessTrip.Application.Models;
+using BusinessTrip.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace BusinessTrip.Application.Interfaces.Services
 {
     public interface IDestinationService
     {
-        Task<List<Destination>> GetAllAsync();
+        Task<PagedResult<Destination>> GetAllAsync(int pageNumber , int pageSize);
         Task<Destination?> GetByIdAsync(int id);
         Task<List<Destination>> GetActiveAsync();
     } 

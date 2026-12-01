@@ -1,12 +1,9 @@
 ﻿using BusinessTrip.Application.Interfaces.Repositories;
+using BusinessTrip.Application.Models;
 using BusinessTrip.Domain.Entities;
 using BusinessTrip.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace BusinessTrip.Infrastructure.Repositories
 {
@@ -19,13 +16,27 @@ namespace BusinessTrip.Infrastructure.Repositories
             _context = businessTripDbContext;
         }
 
-        public async Task<List<Destination>> GetAllAsync()
+        public async Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize)
         {
-           return  await _context.Destinations
+          var totalCount =  await _context.Destinations.CountAsync();
+    
+           
+           var destinations =   await _context.Destinations
                 .OrderByDescending(e => e.IsActive)
                 .ThenByDescending(e => e.Name)
-                .Take(10)
+                .Skip((pageNumber - 1) * pageSize )
+                .Take(pageSize)
                 .ToListAsync();
+
+            return new PagedResult<Destination>
+            {
+                Items = destinations,
+                PageNumber = pageNumber ,
+                PageSize   = pageSize,
+                TotalCount = totalCount
+            };
+
+
         }
 
         public async Task<Destination?> GetByIdAsync(int id)

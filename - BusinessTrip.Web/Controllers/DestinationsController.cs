@@ -14,9 +14,22 @@ namespace BusinessTrip.Web.Controllers
         }
 
         // GET: DestinationsController
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(int pageNumber = 1)
         {
-             var model = await  _destinationService.GetAllAsync();
+            if(pageNumber < 1)
+                pageNumber = 1;
+
+            int pageSize = 2;
+
+            var model = await  _destinationService.GetAllAsync(pageNumber, pageSize);
+
+            if (model.TotalPages > 0 && pageNumber > model.TotalPages)
+            {
+                pageNumber = model.TotalPages;
+
+                model = await _destinationService.GetAllAsync(pageNumber, pageSize);
+            
+            }
             return View(model);
         }
 
