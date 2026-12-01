@@ -6,7 +6,7 @@ namespace BusinessTrip.Application.Interfaces.Repositories
 {
     public interface IDestinationRepository
     {
-        Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize);
+        Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter);
         Task<Destination?> GetByIdAsync(int id);
         Task<List<Destination>> GetActiveAsync();
     }

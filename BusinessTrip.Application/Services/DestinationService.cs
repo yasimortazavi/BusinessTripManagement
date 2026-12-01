@@ -19,9 +19,9 @@ namespace BusinessTrip.Application.Services
             _destinationRepository = destinationRepository;
         }
 
-        public Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize )
+        public Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
         {
-          return  _destinationRepository.GetAllAsync(pageNumber, pageSize);
+          return  _destinationRepository.GetAllAsync(pageNumber, pageSize, filter);
         }
         public Task<Destination?> GetByIdAsync(int id)
         { 

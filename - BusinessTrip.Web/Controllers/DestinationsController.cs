@@ -1,4 +1,5 @@
 ﻿using BusinessTrip.Application.Interfaces.Services;
+using BusinessTrip.Application.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BusinessTrip.Web.Controllers
@@ -14,20 +15,32 @@ namespace BusinessTrip.Web.Controllers
         }
 
         // GET: DestinationsController
-        public async Task<ActionResult> Index(int pageNumber = 1)
+        public async Task<ActionResult> Index(
+            int pageNumber = 1,
+            string? searchTerm = null,
+            bool? isActive = null
+
+            )
         {
             if(pageNumber < 1)
                 pageNumber = 1;
 
             int pageSize = 2;
+            var filter = new DestinationFilter
+            {
+                SearchTerm = searchTerm,
+                IsActive = isActive
 
-            var model = await  _destinationService.GetAllAsync(pageNumber, pageSize);
+            };
+
+
+            var model = await  _destinationService.GetAllAsync(pageNumber, pageSize, filter);
 
             if (model.TotalPages > 0 && pageNumber > model.TotalPages)
             {
                 pageNumber = model.TotalPages;
 
-                model = await _destinationService.GetAllAsync(pageNumber, pageSize);
+                model = await _destinationService.GetAllAsync(pageNumber, pageSize, filter);
             
             }
             return View(model);

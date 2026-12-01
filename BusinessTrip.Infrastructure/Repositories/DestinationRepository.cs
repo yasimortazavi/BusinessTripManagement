@@ -5,6 +5,7 @@ using BusinessTrip.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 
+
 namespace BusinessTrip.Infrastructure.Repositories
 {
     public class DestinationRepository : IDestinationRepository
@@ -16,12 +17,28 @@ namespace BusinessTrip.Infrastructure.Repositories
             _context = businessTripDbContext;
         }
 
-        public async Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize)
+        public async Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
         {
-          var totalCount =  await _context.Destinations.CountAsync();
+            var query =  _context.Destinations.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
+            {
+                query = query.Where(e => e.Name.Contains(filter.SearchTerm));    
+            
+            }
+
+
+            if (filter.IsActive.HasValue)
+            {
+                query = query.Where(e => e.IsActive == filter.IsActive.Value);
+            }
+
+
+
+            var totalCount =  await query.CountAsync();
     
            
-           var destinations =   await _context.Destinations
+           var destinations =   await query
                 .OrderByDescending(e => e.IsActive)
                 .ThenByDescending(e => e.Name)
                 .Skip((pageNumber - 1) * pageSize )
