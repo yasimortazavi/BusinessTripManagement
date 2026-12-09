@@ -68,5 +68,16 @@ namespace BusinessTrip.Web.Controllers
             return View(activeDestinations);
         
         }
+
+        public async Task<IActionResult> Requests(int id)
+        {
+            var destination = await _destinationService.GetByIdWithRequestsAsync(id);
+            if (destination == null)
+            {
+                return NotFound();
+            }
+
+            return View(destination);
+        }
     }
 }

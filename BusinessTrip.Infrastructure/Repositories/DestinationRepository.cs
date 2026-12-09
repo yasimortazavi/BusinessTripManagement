@@ -62,6 +62,16 @@ namespace BusinessTrip.Infrastructure.Repositories
       .FirstOrDefaultAsync(e => e.Id == id);
         }
 
+
+        public async Task<Destination?> GetByIdWithRequestsAsync (int id)
+        {
+            return await _context.Destinations
+                    .Include(e => e.BusinessTripRequests)
+                         .ThenInclude(r => r.TripPurpose)
+                    .FirstOrDefaultAsync(e => e.Id == id);
+
+
+        }
         public async Task<List<Destination>> GetActiveAsync()
         {
 

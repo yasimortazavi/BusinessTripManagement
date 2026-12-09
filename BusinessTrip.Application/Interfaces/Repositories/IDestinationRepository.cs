@@ -9,5 +9,6 @@ namespace BusinessTrip.Application.Interfaces.Repositories
         Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter);
         Task<Destination?> GetByIdAsync(int id);
         Task<List<Destination>> GetActiveAsync();
+        Task<Destination?> GetByIdWithRequestsAsync(int id);
     }
 }

@@ -3,10 +3,7 @@ using BusinessTrip.Application.Interfaces.Services;
 using BusinessTrip.Application.Models;
 using BusinessTrip.Domain.Entities;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace BusinessTrip.Application.Services
 {
@@ -32,6 +29,11 @@ namespace BusinessTrip.Application.Services
         public Task<List<Destination>> GetActiveAsync()
         {
             return _destinationRepository.GetActiveAsync();
+        }
+
+        public Task<Destination?> GetByIdWithRequestsAsync(int id)
+        {
+            return _destinationRepository.GetByIdWithRequestsAsync(id);
         }
     }
 }
