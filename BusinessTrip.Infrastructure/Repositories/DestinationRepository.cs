@@ -1,5 +1,6 @@
 ﻿using BusinessTrip.Application.Interfaces.Repositories;
 using BusinessTrip.Application.Models;
+using BusinessTrip.Application.Models.DTOs.Destination;
 using BusinessTrip.Domain.Entities;
 using BusinessTrip.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +18,7 @@ namespace BusinessTrip.Infrastructure.Repositories
             _context = businessTripDbContext;
         }
 
-        public async Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
+        public async Task<PagedResult<DestinationListItemDto>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
         {
             var query =  _context.Destinations.AsQueryable();
 
@@ -43,9 +44,19 @@ namespace BusinessTrip.Infrastructure.Repositories
                 .ThenByDescending(e => e.Name)
                 .Skip((pageNumber - 1) * pageSize )
                 .Take(pageSize)
+                .Select( e => new DestinationListItemDto { 
+                    Id = e.Id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    IsActive    = e.IsActive
+                
+                })
                 .ToListAsync();
 
-            return new PagedResult<Destination>
+
+  
+
+            return new PagedResult<DestinationListItemDto>
             {
                 Items = destinations,
                 PageNumber = pageNumber ,
@@ -59,7 +70,7 @@ namespace BusinessTrip.Infrastructure.Repositories
         public async Task<Destination?> GetByIdAsync(int id)
         {
             return await _context.Destinations
-      .FirstOrDefaultAsync(e => e.Id == id);
+                  .FirstOrDefaultAsync(e => e.Id == id);
         }
 
 

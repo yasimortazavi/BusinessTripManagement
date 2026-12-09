@@ -1,6 +1,6 @@
-﻿
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@model BusinessTrip.Application.Models.PagedResult<BusinessTrip.Domain.Entities.Destination>
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using BusinessTrip.Application.Models.DTOs.Destination
+@model BusinessTrip.Application.Models.PagedResult<DestinationListItemDto>
 
 @{
     ViewData["Title"] = "مقصدهای سفر";
@@ -76,33 +76,33 @@
         margin-bottom: 24px;
     }
 
-    .travel-banner::after {
-        content: "✈";
-        position: absolute;
-        left: 45px;
-        top: 5px;
-        font-size: 100px;
-        color: rgba(255,255,255,.09);
-        transform: rotate(-15deg);
-        pointer-events: none;
-    }
+        .travel-banner::after {
+            content: "✈";
+            position: absolute;
+            left: 45px;
+            top: 5px;
+            font-size: 100px;
+            color: rgba(255,255,255,.09);
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
 
-    .travel-banner small {
-        color: #d9dfc9;
-        font-size: 12px;
-    }
+        .travel-banner small {
+            color: #d9dfc9;
+            font-size: 12px;
+        }
 
-    .travel-banner h3 {
-        font-size: 21px;
-        font-weight: 700;
-        margin: 12px 0 8px;
-    }
+        .travel-banner h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 12px 0 8px;
+        }
 
-    .travel-banner p {
-        color: #e0e6d9;
-        font-size: 13px;
-        margin: 0;
-    }
+        .travel-banner p {
+            color: #e0e6d9;
+            font-size: 13px;
+            margin: 0;
+        }
 
     .travel-summary {
         display: grid;
@@ -118,10 +118,10 @@
         padding: 22px;
     }
 
-    .summary-box.highlight {
-        background: #e9eddf;
-        border-color: #e9eddf;
-    }
+        .summary-box.highlight {
+            background: #e9eddf;
+            border-color: #e9eddf;
+        }
 
     .summary-label {
         color: #818477;
@@ -156,17 +156,17 @@
         gap: 12px;
     }
 
-    .section-heading h3 {
-        font-size: 17px;
-        font-weight: 800;
-        color: #354638;
-        margin: 0;
-    }
+        .section-heading h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #354638;
+            margin: 0;
+        }
 
-    .section-heading span {
-        font-size: 12px;
-        color: #a18b65;
-    }
+        .section-heading span {
+            font-size: 12px;
+            color: #a18b65;
+        }
 
     .filter-form {
         display: flex;
@@ -188,31 +188,31 @@
         min-width: 190px;
     }
 
-    .filter-group label {
-        color: #596653;
-        font-size: 12px;
-        font-weight: 700;
-    }
+        .filter-group label {
+            color: #596653;
+            font-size: 12px;
+            font-weight: 700;
+        }
 
-    .filter-group input,
-    .filter-group select {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 11px 12px;
-        border: 1px solid #dcded2;
-        border-radius: 8px;
-        background: white;
-        color: #354638;
-        font-family: Tahoma, sans-serif;
-        font-size: 13px;
-        outline: none;
-    }
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 12px;
+            border: 1px solid #dcded2;
+            border-radius: 8px;
+            background: white;
+            color: #354638;
+            font-family: Tahoma, sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
 
-    .filter-group input:focus,
-    .filter-group select:focus {
-        border-color: #637650;
-        box-shadow: 0 0 0 3px rgba(99, 118, 80, .12);
-    }
+            .filter-group input:focus,
+            .filter-group select:focus {
+                border-color: #637650;
+                box-shadow: 0 0 0 3px rgba(99, 118, 80, .12);
+            }
 
     .filter-button,
     .clear-filter {
@@ -237,9 +237,9 @@
         color: white;
     }
 
-    .filter-button:hover {
-        background: #304536;
-    }
+        .filter-button:hover {
+            background: #304536;
+        }
 
     .clear-filter {
         border: 1px solid #dcded2;
@@ -247,9 +247,9 @@
         color: #737b6d;
     }
 
-    .clear-filter:hover {
-        background: #f0efe8;
-    }
+        .clear-filter:hover {
+            background: #f0efe8;
+        }
 
     .destination-table-wrapper {
         width: 100%;
@@ -260,40 +260,40 @@
         width: 100%;
         border-collapse: collapse;
         text-align: right;
-        min-width: 560px;
+        min-width: 650px;
     }
 
-    .destination-table th {
-        background: #f8f7f2;
-        color: #898b7e;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 15px;
-        white-space: nowrap;
-    }
+        .destination-table th {
+            background: #f8f7f2;
+            color: #898b7e;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+        }
 
-    .destination-table th:first-child {
-        border-radius: 0 9px 9px 0;
-    }
+            .destination-table th:first-child {
+                border-radius: 0 9px 9px 0;
+            }
 
-    .destination-table th:last-child {
-        border-radius: 9px 0 0 9px;
-    }
+            .destination-table th:last-child {
+                border-radius: 9px 0 0 9px;
+            }
 
-    .destination-table td {
-        padding: 17px 15px;
-        border-bottom: 1px solid #f0efe8;
-        font-size: 13px;
-        color: #505b4f;
-    }
+        .destination-table td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #f0efe8;
+            font-size: 13px;
+            color: #505b4f;
+        }
 
-    .destination-table tbody tr:last-child td {
-        border-bottom: none;
-    }
+        .destination-table tbody tr:last-child td {
+            border-bottom: none;
+        }
 
-    .destination-table tbody tr:hover {
-        background: #fbfaf6;
-    }
+        .destination-table tbody tr:hover {
+            background: #fbfaf6;
+        }
 
     .destination-id {
         color: #a18b65;
@@ -304,6 +304,11 @@
     .destination-name {
         font-weight: 700;
         color: #354638;
+    }
+
+    .destination-description {
+        color: #85877d;
+        max-width: 250px;
     }
 
     .status-badge {
@@ -342,11 +347,11 @@
         transition: all .25s ease;
     }
 
-    .destination-link:hover {
-        background: #304536;
-        border-color: #304536;
-        box-shadow: 0 5px 14px rgba(67, 91, 72, .22);
-    }
+        .destination-link:hover {
+            background: #304536;
+            border-color: #304536;
+            box-shadow: 0 5px 14px rgba(67, 91, 72, .22);
+        }
 
     .empty-state {
         text-align: center;
@@ -387,15 +392,15 @@
         transition: .2s;
     }
 
-    .pagination-link:hover {
-        background: #e4e8d9;
-    }
+        .pagination-link:hover {
+            background: #e4e8d9;
+        }
 
-    .pagination-link.current {
-        background: #435b48;
-        color: white;
-        font-weight: 700;
-    }
+        .pagination-link.current {
+            background: #435b48;
+            color: white;
+            font-weight: 700;
+        }
 
     .pagination-info {
         width: 100%;
@@ -426,9 +431,9 @@
             padding: 22px;
         }
 
-        .travel-banner::after {
-            left: 10px;
-        }
+            .travel-banner::after {
+                left: 10px;
+            }
 
         .filter-group {
             min-width: 100%;
@@ -504,18 +509,15 @@
                 <div class="filter-group">
                     <label for="isActive">وضعیت مقصد</label>
                     <select id="isActive" name="isActive">
-                        <option value=""
-                                selected="@(string.IsNullOrEmpty(isActive) ? "selected" : null)">
+                        <option value="" selected="@(string.IsNullOrEmpty(isActive) ? "selected" : null)">
                             همه مقصدها
                         </option>
 
-                        <option value="true"
-                                selected="@(isActive == "true" ? "selected" : null)">
+                        <option value="true" selected="@(isActive == "true" ? "selected" : null)">
                             فعال
                         </option>
 
-                        <option value="false"
-                                selected="@(isActive == "false" ? "selected" : null)">
+                        <option value="false" selected="@(isActive == "false" ? "selected" : null)">
                             غیرفعال
                         </option>
                     </select>
@@ -535,117 +537,126 @@
 
             @if (Model.Items.Any())
             {
-                    <div class="destination-table-wrapper">
-                        <table class="destination-table">
-                            <thead>
-                                <tr>
-                                    <th>شناسه</th>
-                                    <th>نام مقصد</th>
-                                    <th>وضعیت</th>
-                                    <th>مشاهده اطلاعات</th>
-                                </tr>
-                            </thead>
+                <div class="destination-table-wrapper">
+                    <table class="destination-table">
+                        <thead>
+                            <tr>
+                                <th>شناسه</th>
+                                <th>نام مقصد</th>
+                                <th>توضیحات</th>
+                                <th>وضعیت</th>
+                                <th>مشاهده اطلاعات</th>
+                            </tr>
+                        </thead>
 
-                            <tbody>
+                        <tbody>
                             @foreach (var destination in Model.Items)
                             {
-                                        <tr>
-                                            <td>
-                                                <span class="destination-id">
-                                                    #@destination.Id
-                                                </span>
-                                            </td>
+                                <tr>
+                                    <td>
+                                        <span class="destination-id">
+                                            #@destination.Id
+                                        </span>
+                                    </td>
 
-                                            <td>
-                                                <span class="destination-name">
+                                    <td>
+                                        <span class="destination-name">
                                             @destination.Name
-                                                </span>
-                                            </td>
+                                        </span>
+                                    </td>
 
-                                            <td>
+                                    <td>
+                                        <span class="destination-description">
+                                            @(string.IsNullOrWhiteSpace(destination.Description)
+                                                ? "—"
+                                                : destination.Description)
+                                        </span>
+                                    </td>
+
+                                    <td>
                                         @if (destination.IsActive)
                                         {
-                                                        <span class="status-badge status-active">
-                                                            فعال
-                                                        </span>
+                                            <span class="status-badge status-active">
+                                                فعال
+                                            </span>
                                         }
                                         else
                                         {
-                                                        <span class="status-badge status-inactive">
-                                                            غیرفعال
-                                                        </span>
+                                            <span class="status-badge status-inactive">
+                                                غیرفعال
+                                            </span>
                                         }
-                                            </td>
+                                    </td>
 
-                                            <td>
-                                                <a asp-controller="Destinations"
-                                                   asp-action="Details"
-                                                   asp-route-id="@destination.Id"
-                                                   class="destination-link">
-                                                    مشاهده جزئیات
-                                                    <span>←</span>
-                                                </a>
-                                            </td>
-                                        </tr>
+                                    <td>
+                                        <a asp-controller="Destinations"
+                                           asp-action="Details"
+                                           asp-route-id="@destination.Id"
+                                           class="destination-link">
+                                            مشاهده جزئیات
+                                            <span>←</span>
+                                        </a>
+                                    </td>
+                                </tr>
                             }
-                            </tbody>
-                        </table>
-                    </div>
+                        </tbody>
+                    </table>
+                </div>
 
                 @if (Model.TotalPages > 1)
                 {
-                            <div class="pagination-container">
+                    <div class="pagination-container">
 
                         @if (Model.PageNumber > 1)
                         {
-                                        <a asp-controller="Destinations"
-                                           asp-action="Index"
-                                           asp-route-pageNumber="@(Model.PageNumber - 1)"
-                                           asp-route-searchTerm="@searchTerm"
-                                           asp-route-isActive="@isActive"
-                                           class="pagination-link">
-                                            قبلی
-                                        </a>
+                            <a asp-controller="Destinations"
+                               asp-action="Index"
+                               asp-route-pageNumber="@(Model.PageNumber - 1)"
+                               asp-route-searchTerm="@searchTerm"
+                               asp-route-isActive="@isActive"
+                               class="pagination-link">
+                                قبلی
+                            </a>
                         }
 
                         @for (int pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
                         {
-                                        <a asp-controller="Destinations"
-                                           asp-action="Index"
-                                           asp-route-pageNumber="@pageNumber"
-                                           asp-route-searchTerm="@searchTerm"
-                                           asp-route-isActive="@isActive"
-                                           class="pagination-link @(pageNumber == Model.PageNumber ? "current" : "")">
+                            <a asp-controller="Destinations"
+                               asp-action="Index"
+                               asp-route-pageNumber="@pageNumber"
+                               asp-route-searchTerm="@searchTerm"
+                               asp-route-isActive="@isActive"
+                               class="pagination-link @(pageNumber == Model.PageNumber ? "current" : "")">
                                 @pageNumber
-                                        </a>
+                            </a>
                         }
 
                         @if (Model.PageNumber < Model.TotalPages)
                         {
-                                        <a asp-controller="Destinations"
-                                           asp-action="Index"
-                                           asp-route-pageNumber="@(Model.PageNumber + 1)"
-                                           asp-route-searchTerm="@searchTerm"
-                                           asp-route-isActive="@isActive"
-                                           class="pagination-link">
-                                            بعدی
-                                        </a>
+                            <a asp-controller="Destinations"
+                               asp-action="Index"
+                               asp-route-pageNumber="@(Model.PageNumber + 1)"
+                               asp-route-searchTerm="@searchTerm"
+                               asp-route-isActive="@isActive"
+                               class="pagination-link">
+                                بعدی
+                            </a>
                         }
 
-                                <div class="pagination-info">
-                                    صفحه @Model.PageNumber از @Model.TotalPages
-                                    | تعداد نتایج: @Model.TotalCount
-                                </div>
+                        <div class="pagination-info">
+                            صفحه @Model.PageNumber از @Model.TotalPages
+                            | تعداد نتایج: @Model.TotalCount
+                        </div>
 
-                            </div>
+                    </div>
                 }
             }
             else
             {
-                    <div class="empty-state">
-                        <div class="empty-icon">📍</div>
-                        <div>هیچ مقصدی با شرایط انتخاب‌شده پیدا نشد.</div>
-                    </div>
+                <div class="empty-state">
+                    <div class="empty-icon">📍</div>
+                    <div>هیچ مقصدی با شرایط انتخاب‌شده پیدا نشد.</div>
+                </div>
             }
 
         </div>

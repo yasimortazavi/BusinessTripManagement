@@ -1,6 +1,7 @@
 ﻿using BusinessTrip.Application.Interfaces.Repositories;
 using BusinessTrip.Application.Interfaces.Services;
 using BusinessTrip.Application.Models;
+using BusinessTrip.Application.Models.DTOs.Destination;
 using BusinessTrip.Domain.Entities;
 using System;
 
@@ -16,7 +17,7 @@ namespace BusinessTrip.Application.Services
             _destinationRepository = destinationRepository;
         }
 
-        public Task<PagedResult<Destination>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
+        public Task<PagedResult<DestinationListItemDto>> GetAllAsync(int pageNumber, int pageSize , DestinationFilter filter)
         {
           return  _destinationRepository.GetAllAsync(pageNumber, pageSize, filter);
         }
