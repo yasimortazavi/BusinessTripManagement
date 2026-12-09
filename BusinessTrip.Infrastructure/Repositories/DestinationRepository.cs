@@ -77,6 +77,7 @@ namespace BusinessTrip.Infrastructure.Repositories
         public async Task<Destination?> GetByIdWithRequestsAsync (int id)
         {
             return await _context.Destinations
+                    .AsNoTrackingWithIdentityResolution()
                     .Include(e => e.BusinessTripRequests)
                          .ThenInclude(r => r.TripPurpose)
                     .FirstOrDefaultAsync(e => e.Id == id);
@@ -86,7 +87,9 @@ namespace BusinessTrip.Infrastructure.Repositories
         public async Task<List<Destination>> GetActiveAsync()
         {
 
-            return await _context.Destinations.Where(e => e.IsActive )
+            return await _context.Destinations
+                .AsNoTracking()
+                .Where(e => e.IsActive )
                 .OrderByDescending(e => e.Name)
                 .ToListAsync();
 
