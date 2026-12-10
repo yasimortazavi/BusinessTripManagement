@@ -79,5 +79,12 @@ namespace BusinessTrip.Web.Controllers
 
             return View(destination);
         }
+
+        public async Task<IActionResult> RequestCounts()
+        {
+            var requestCounts = await  _destinationService.GetDestinationRequestCountsAsync();
+            return View(requestCounts);
+        
+        }
     }
 }

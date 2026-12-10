@@ -1,0 +1,117 @@
+﻿
+@using BusinessTrip.Application.Models.DTOs.Destination
+@model List<DestinationRequestCountDto>
+
+@{
+    ViewData["Title"] = "تعداد درخواست‌های هر مقصد";
+}
+
+<style>
+    .request-count-page {
+        direction: rtl;
+        padding: 30px;
+        background: #f7f5ef;
+        min-height: 100vh;
+        color: #344536;
+    }
+
+    .request-count-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.05);
+    }
+
+    .request-count-page h2 {
+        color: #435b48;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .request-count-page .subtitle {
+        color: #858b80;
+        margin-bottom: 25px;
+    }
+
+    .request-count-page table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .request-count-page th {
+        background: #435b48;
+        color: white;
+        padding: 14px;
+        text-align: right;
+    }
+
+    .request-count-page td {
+        padding: 15px 14px;
+        border-bottom: 1px solid #eeeae0;
+    }
+
+    .request-count-page tbody tr:hover {
+        background: #f8f7f2;
+    }
+
+    .count-badge {
+        display: inline-block;
+        background: #e8eee5;
+        color: #435b48;
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: #858b80;
+        padding: 35px;
+    }
+</style>
+
+<div class="request-count-page">
+    <div class="request-count-card">
+        <h2>آمار درخواست‌های سفر</h2>
+        <p class="subtitle">
+            تعداد درخواست‌های ثبت‌شده برای هر مقصد
+        </p>
+
+        @if (Model != null && Model.Any())
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام مقصد</th>
+                        <th>تعداد درخواست‌ها</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int row = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@row</td>
+                            <td>@item.Name</td>
+                            <td>
+                                <span class="count-badge">
+                                    @item.RequestCount
+                                </span>
+                            </td>
+                        </tr>
+                        row++;
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                اطلاعاتی برای نمایش وجود ندارد.
+            </div>
+        }
+    </div>
+</div>

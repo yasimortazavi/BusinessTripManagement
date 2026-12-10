@@ -10,7 +10,9 @@ namespace BusinessTrip.Application.Interfaces.Services
         Task<Destination?> GetByIdAsync(int id);
         Task<List<Destination>> GetActiveAsync();
         Task<Destination?> GetByIdWithRequestsAsync(int id);
-    } 
+        Task<List<DestinationRequestCountDto>> GetDestinationRequestCountsAsync();
+
+    }
 
 
 }

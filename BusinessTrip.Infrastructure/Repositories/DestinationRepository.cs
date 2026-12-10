@@ -94,5 +94,18 @@ namespace BusinessTrip.Infrastructure.Repositories
                 .ToListAsync();
 
         }
+        public async Task<List<DestinationRequestCountDto>> GetDestinationRequestCountsAsync()
+        {
+            return await _context.Destinations
+                .Select(e => new DestinationRequestCountDto
+                {
+                    Name = e.Name,
+                    RequestCount = e.BusinessTripRequests.Count()
+
+
+                })
+                .ToListAsync();
+        
+        }
     }
 }

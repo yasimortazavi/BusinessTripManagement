@@ -36,5 +36,10 @@ namespace BusinessTrip.Application.Services
         {
             return _destinationRepository.GetByIdWithRequestsAsync(id);
         }
+
+        public Task<List<DestinationRequestCountDto>> GetDestinationRequestCountsAsync()
+        {
+             return _destinationRepository.GetDestinationRequestCountsAsync();
+        }
     }
 }
