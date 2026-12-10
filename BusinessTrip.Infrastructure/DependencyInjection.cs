@@ -4,6 +4,7 @@ using BusinessTrip.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 
 namespace BusinessTrip.Infrastructure
@@ -12,12 +13,23 @@ namespace BusinessTrip.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(
             this IServiceCollection services,
-            IConfiguration configuration)
+            IConfiguration configuration,
+             bool enableSqlLogging)
         {
-
             services.AddDbContext<BusinessTripDbContext>(options =>
-            options.UseSqlServer(
-                configuration.GetConnectionString("BusinessTripConnection")));
+            {
+                options.UseSqlServer(
+                    configuration.GetConnectionString("BusinessTripConnection"));
+
+                if (enableSqlLogging)
+                {
+                    options.LogTo(Console.WriteLine, LogLevel.Information);
+                }
+            });
+
+
+
+           
 
             services.AddScoped<IDestinationRepository,DestinationRepository>();
             return services;
